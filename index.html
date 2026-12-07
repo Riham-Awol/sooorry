@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sooorry 🥺 — Say sorry the cute way</title>
+  <meta name="description" content="Make a heartfelt apology link for your friend, family or partner." />
+  <meta property="og:title" content="Someone has something to tell you 💌" />
+  <meta property="og:description" content="Open this little letter… it's important 🥺" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥺</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="floaters" aria-hidden="true"></div>
+
+  <!-- ============ CREATE MODE ============ -->
+  <main id="create" class="card hidden">
+    <header class="brand">
+      <div class="logo">🥺</div>
+      <h1>Sooorry</h1>
+      <p class="tagline">Messed up? Make a sweet apology link and send it to them.</p>
+    </header>
+
+    <form id="form" autocomplete="off">
+      <label class="field">
+        <span>Who are you apologizing to?</span>
+        <div class="chips" id="relChips" role="radiogroup">
+          <button type="button" class="chip" data-rel="partner">💖 Boyfriend / Girlfriend</button>
+          <button type="button" class="chip" data-rel="friend">🤝 Friend</button>
+          <button type="button" class="chip" data-rel="family">🏡 Family</button>
+          <button type="button" class="chip" data-rel="other">✨ Someone else</button>
+        </div>
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Their name</span>
+          <input id="to" maxlength="40" placeholder="e.g. Sam" required />
+        </label>
+        <label class="field">
+          <span>Your name</span>
+          <input id="from" maxlength="40" placeholder="e.g. Alex" required />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Your apology <button type="button" class="link-btn" id="suggest">🎲 Suggest one</button></span>
+        <textarea id="msg" rows="5" maxlength="1000" placeholder="Write from the heart…" required></textarea>
+      </label>
+
+      <label class="field">
+        <span>How sorry are you? <b id="sorryVal">80%</b></span>
+        <input type="range" id="sorry" min="1" max="100" value="80" />
+        <small id="sorryLabel" class="muted">Very, very sorry</small>
+      </label>
+
+      <label class="field">
+        <span>Things I promise (optional, one per line)</span>
+        <textarea id="promises" rows="3" maxlength="500" placeholder="I'll listen more&#10;I'll text back faster"></textarea>
+      </label>
+
+      <label class="field">
+        <span>Peace offering coupon 🎟️ (optional)</span>
+        <select id="coupon">
+          <option value="">— none —</option>
+          <option>One giant hug 🤗</option>
+          <option>Dinner on me 🍕</option>
+          <option>Ice cream date 🍦</option>
+          <option>Movie night, you pick 🎬</option>
+          <option>Coffee & a long talk ☕</option>
+          <option>One full day of doing whatever you want 👑</option>
+          <option value="__custom">Write my own…</option>
+        </select>
+        <input id="couponCustom" class="hidden" maxlength="60" placeholder="e.g. I'll do the dishes for a week 🧽" />
+      </label>
+
+      <label class="field">
+        <span>Theme</span>
+        <div class="chips" id="themeChips">
+          <button type="button" class="chip" data-theme="pink">🌸 Pink</button>
+          <button type="button" class="chip" data-theme="sky">🌤️ Sky</button>
+          <button type="button" class="chip" data-theme="sunset">🌅 Sunset</button>
+          <button type="button" class="chip" data-theme="night">🌙 Night</button>
+        </div>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="previewBtn">👀 Preview</button>
+        <button type="submit" class="btn primary">💌 Create my link</button>
+      </div>
+    </form>
+
+    <section id="shareBox" class="share hidden">
+      <h2>Your apology link is ready! 💌</h2>
+      <div class="copy-row">
+        <input id="link" readonly />
+        <button class="btn primary small" id="copyBtn">Copy</button>
+      </div>
+      <div class="share-grid">
+        <a class="btn share-btn wa" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn share-btn tg" id="shareTg" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn share-btn sms" id="shareSms">SMS</a>
+        <a class="btn share-btn mail" id="shareMail">Email</a>
+        <button class="btn share-btn native hidden" id="shareNative">More…</button>
+      </div>
+      <p class="muted small-text">Everything lives inside the link itself. Nothing gets stored on a server.</p>
+    </section>
+  </main>
+
+  <!-- ============ VIEW MODE ============ -->
+  <main id="view" class="hidden">
+    <!-- Step 1: envelope -->
+    <section id="envelopeStep" class="center">
+      <p class="hint" id="envHint">You've got a letter 💌</p>
+      <button class="envelope" id="envelope" aria-label="Open the letter">
+        <div class="env-back"></div>
+        <div class="env-letter"><span>🥺</span></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">💗</div>
+      </button>
+      <p class="muted">Tap to open</p>
+    </section>
+
+    <!-- Step 2: letter -->
+    <section id="letterStep" class="card letter hidden">
+      <div class="sad-face" id="sadFace">🥺</div>
+      <h1 class="big-sorry">I'm <span class="sooo">Sooo</span>rry,<br /><span id="vTo"></span></h1>
+      <p id="vMsg" class="message"></p>
+
+      <div class="meter-wrap">
+        <div class="meter-label"><span>Sorry-meter</span><b id="vSorry">0%</b></div>
+        <div class="meter"><div class="meter-fill" id="vMeter"></div></div>
+      </div>
+
+      <div id="vPromisesWrap" class="hidden">
+        <h3>I promise… 🤞</h3>
+        <ul id="vPromises" class="promises"></ul>
+      </div>
+
+      <div id="vCouponWrap" class="coupon hidden">
+        <div class="coupon-title">🎟️ Peace Offering Coupon</div>
+        <div class="coupon-body" id="vCoupon"></div>
+        <div class="coupon-foot">Valid forever · Redeemable with <span id="vFrom2"></span></div>
+      </div>
+
+      <p class="signature">— with love, <span id="vFrom"></span></p>
+
+      <div class="question">
+        <h2>So… do you forgive me? 👉👈</h2>
+        <div class="answer-zone" id="answerZone">
+          <button class="btn primary yes" id="yesBtn">Yes 💖</button>
+          <button class="btn ghost no" id="noBtn">No 😤</button>
+        </div>
+        <button class="link-btn" id="timeBtn">I need a little time…</button>
+      </div>
+    </section>
+
+    <!-- Step 3: result -->
+    <section id="resultStep" class="card center hidden">
+      <div class="result-emoji" id="rEmoji">🥳</div>
+      <h1 id="rTitle">Yaaay!</h1>
+      <p id="rText" class="message"></p>
+      <div class="actions column">
+        <a class="btn primary" id="replyWa" target="_blank" rel="noopener">Tell them on WhatsApp</a>
+        <button class="btn ghost" id="replyCopy">Copy a reply message</button>
+        <a class="btn ghost" href="./" id="makeOwn">Make your own apology 💌</a>
+      </div>
+    </section>
+
+    <div id="previewBar" class="preview-bar hidden">
+      👀 Preview mode — <button class="link-btn" id="backToEdit">back to editing</button>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
